@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>N-400 Civics Flashcards (Persistent SM-2)</title>
+  <title>N-400 Civics Flashcards: 2025 Test (Persistent SM-2)</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
     .container { max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
@@ -37,7 +37,7 @@
   <div class="container">
     <div class="header">
       <div class="header-top">
-        <h2 style="margin:0; font-size: 18px;">N-400 Naturalization Civics (ZIP 21903)</h2>
+        <h2 style="margin:0; font-size: 18px;">N-400 Civics: 2025 Test (ZIP 21093)</h2>
         <div class="stats">
           <span class="stat-badge badge-due" id="dueCount">Due: 0</span>
           <span class="stat-badge badge-mastered" id="masteredCount">Mastered: 0</span>
@@ -63,7 +63,7 @@
         <div class="action-row" id="gradeActions" style="display: none;">
           <button class="btn-grade btn-again" onclick="gradeCard(1)">
             <span>Again</span>
-            <span class="grade-interval" id="intAgain">&lt;1d</span>
+            <span class="grade-interval" id="intAgain">1d</span>
           </button>
           <button class="btn-grade btn-hard" onclick="gradeCard(2)">
             <span>Hard</span>
@@ -83,115 +83,144 @@
 
     <div class="bottom-bar">
       <button class="btn-sub" onclick="resetAllProgress()">Reset All Progress</button>
-      <span style="font-size: 12px; color: #64748b;">Progress saved automatically via localStorage</span>
+      <span style="font-size: 12px; color: #64748b;">2025 USCIS civics test · 128 questions · ★ = 65/20 question · Progress saved automatically</span>
     </div>
   </div>
 
   <script>
-    const DECK_KEY = "n400_anki_deck_v1";
-    const DAY_KEY = "n400_anki_day_v1";
+    // 2025 civics test (128 questions). New keys so progress on the old 2008 deck does not carry over to different questions.
+    const DECK_KEY = "n400_2025_deck_v1";
+    const DAY_KEY = "n400_2025_day_v1";
 
     const INITIAL_DECK = [
-      { id: 1, front: "What is the supreme law of the land?", back: "The Constitution", cat: "Principles of American Democracy" },
-      { id: 2, front: "What does the Constitution do?", back: "Sets up the government; defines the government; protects basic rights of Americans.", cat: "Principles of American Democracy" },
-      { id: 3, front: "The idea of self-government is in the first three words of the Constitution. What are these words?", back: "We the People", cat: "Principles of American Democracy" },
-      { id: 4, front: "What is an amendment?", back: "A change (to the Constitution) or an addition (to the Constitution).", cat: "Principles of American Democracy" },
-      { id: 5, front: "What do we call the first ten amendments to the Constitution?", back: "The Bill of Rights", cat: "Principles of American Democracy" },
-      { id: 6, front: "What is one right or freedom from the First Amendment?", back: "Speech; religion; assembly; press; petition the government.", cat: "Principles of American Democracy" },
-      { id: 7, front: "How many amendments does the Constitution have?", back: "27", cat: "Principles of American Democracy" },
-      { id: 8, front: "What did the Declaration of Independence do?", back: "Announced our independence from Great Britain; declared our independence from Great Britain; said that the United States is free.", cat: "Principles of American Democracy" },
-      { id: 9, front: "What are two rights in the Declaration of Independence?", back: "Life; liberty; pursuit of happiness.", cat: "Principles of American Democracy" },
-      { id: 10, front: "What is freedom of religion?", back: "You can practice any religion, or not practice a religion.", cat: "Principles of American Democracy" },
-      { id: 11, front: "What is the economic system in the United States?", back: "Capitalist economy; market economy.", cat: "Principles of American Democracy" },
-      { id: 12, front: "What is the 'rule of law'?", back: "Everyone must follow the law; leaders must obey the law; government must obey the law; no one is above the law.", cat: "Principles of American Democracy" },
-      { id: 13, front: "Name one branch or part of the government.", back: "Congress; legislative; President; executive; the courts; judicial.", cat: "System of Government" },
-      { id: 14, front: "What stops one branch of government from becoming too powerful?", back: "Checks and balances; separation of powers.", cat: "System of Government" },
-      { id: 15, front: "Who is in charge of the executive branch?", back: "The President", cat: "System of Government" },
-      { id: 16, front: "Who makes federal laws?", back: "Congress; Senate and House of Representatives; (U.S. or national) legislature.", cat: "System of Government" },
-      { id: 17, front: "What are the two parts of the U.S. Congress?", back: "The Senate and House of Representatives.", cat: "System of Government" },
-      { id: 18, front: "How many U.S. Senators are there?", back: "100", cat: "System of Government" },
-      { id: 19, front: "We elect a U.S. Senator for how many years?", back: "6", cat: "System of Government" },
-      { id: 20, front: "Who is one of your state's U.S. Senators now? (ZIP 21903 / MD)", back: "Angela Alsobrooks OR Chris Van Hollen", cat: "System of Government" },
-      { id: 21, front: "The House of Representatives has how many voting members?", back: "435", cat: "System of Government" },
-      { id: 22, front: "We elect a U.S. Representative for how many years?", back: "2", cat: "System of Government" },
-      { id: 23, front: "Name your U.S. Representative. (ZIP 21903 / MD-01)", back: "Andy Harris", cat: "System of Government" },
-      { id: 24, front: "Who does a U.S. Senator represent?", back: "All people of the state.", cat: "System of Government" },
-      { id: 25, front: "Why do some states have more Representatives than other states?", back: "Because of the state's population; they have more people; some states have more people.", cat: "System of Government" },
-      { id: 26, front: "We elect a President for how many years?", back: "4", cat: "System of Government" },
-      { id: 27, front: "In what month do we vote for President?", back: "November", cat: "System of Government" },
-      { id: 28, front: "What is the name of the President of the United States now?", back: "Donald J. Trump", cat: "System of Government" },
-      { id: 29, front: "What is the name of the Vice President of the United States now?", back: "JD Vance", cat: "System of Government" },
-      { id: 30, front: "If the President can no longer serve, who becomes President?", back: "The Vice President", cat: "System of Government" },
-      { id: 31, front: "If both the President and Vice President can no longer serve, who becomes President?", back: "The Speaker of the House", cat: "System of Government" },
-      { id: 32, front: "Who is the Commander in Chief of the military?", back: "The President", cat: "System of Government" },
-      { id: 33, front: "Who signs bills to become laws?", back: "The President", cat: "System of Government" },
-      { id: 34, front: "Who vetoes bills?", back: "The President", cat: "System of Government" },
-      { id: 35, front: "What does the President's Cabinet do?", back: "Advises the President.", cat: "System of Government" },
-      { id: 36, front: "What are two Cabinet-level positions?", back: "Secretary of State; Secretary of Defense; Secretary of the Treasury; Attorney General; Vice President.", cat: "System of Government" },
-      { id: 37, front: "What does the judicial branch do?", back: "Reviews laws; explains laws; resolves disputes; decides if a law goes against the Constitution.", cat: "System of Government" },
-      { id: 38, front: "What is the highest court in the United States?", back: "The Supreme Court", cat: "System of Government" },
-      { id: 39, front: "How many justices are on the Supreme Court?", back: "9", cat: "System of Government" },
-      { id: 40, front: "Who is the Chief Justice of the United States now?", back: "John Roberts (John G. Roberts, Jr.)", cat: "System of Government" },
-      { id: 41, front: "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?", back: "To print money; declare war; create an army; make treaties.", cat: "System of Government" },
-      { id: 42, front: "Under our Constitution, some powers belong to the states. What is one power of the states?", back: "Provide schooling and education; provide protection (police); provide safety (fire departments); give a driver's license; approve zoning and land use.", cat: "System of Government" },
-      { id: 43, front: "Who is the Governor of your state now? (Maryland)", back: "Wes Moore", cat: "System of Government" },
-      { id: 44, front: "What is the capital of your state? (Maryland)", back: "Annapolis", cat: "System of Government" },
-      { id: 45, front: "What are the two major political parties in the United States?", back: "Democratic and Republican", cat: "System of Government" },
-      { id: 46, front: "What is the political party of the President now?", back: "Republican (Party)", cat: "System of Government" },
-      { id: 47, front: "What is the name of the Speaker of the House of Representatives now?", back: "Mike Johnson", cat: "System of Government" },
-      { id: 48, front: "There are four amendments to the Constitution about who can vote. Describe one of them.", back: "Citizens eighteen (18) and older can vote; you don't have to pay a poll tax to vote; any citizen can vote (women and men); a male citizen of any race can vote.", cat: "Rights and Responsibilities" },
-      { id: 49, front: "What is one responsibility that is only for United States citizens?", back: "Serve on a jury; vote in a federal election.", cat: "Rights and Responsibilities" },
-      { id: 50, front: "Name one right only for United States citizens.", back: "Vote in a federal election; run for federal office.", cat: "Rights and Responsibilities" },
-      { id: 51, front: "What are two rights of everyone living in the United States?", back: "Freedom of expression; freedom of speech; freedom of assembly; freedom to petition government; freedom of religion; right to bear arms.", cat: "Rights and Responsibilities" },
-      { id: 52, front: "What do we show loyalty to when we say the Pledge of Allegiance?", back: "The United States; the flag.", cat: "Rights and Responsibilities" },
-      { id: 53, front: "What is one promise you make when you become a United States citizen?", back: "Give up loyalty to other countries; defend the Constitution and laws of the United States; obey laws of the United States; serve in U.S. military (if needed); serve the nation (if needed); be loyal to the United States.", cat: "Rights and Responsibilities" },
-      { id: 54, front: "How old do citizens have to be to vote for President?", back: "18 and older", cat: "Rights and Responsibilities" },
-      { id: 55, front: "What are two ways that Americans can participate in their democracy?", back: "Vote; join a political party; help with a campaign; join a civic group; run for office; call Senators and Representatives.", cat: "Rights and Responsibilities" },
-      { id: 56, front: "When is the last day you can send in federal income tax forms?", back: "April 15", cat: "Rights and Responsibilities" },
-      { id: 57, front: "When must all men register for the Selective Service?", back: "At age 18; between 18 and 26.", cat: "Rights and Responsibilities" },
-      { id: 58, front: "What is one reason colonists came to America?", back: "Freedom; political liberty; religious freedom; economic opportunity; escape persecution.", cat: "Colonial Period and Independence" },
-      { id: 59, front: "Who lived in America before the Europeans arrived?", back: "American Indians; Native Americans.", cat: "Colonial Period and Independence" },
-      { id: 60, front: "What group of people was taken to America and sold as slaves?", back: "Africans; people from Africa.", cat: "Colonial Period and Independence" },
-      { id: 61, front: "Why did the colonists fight the British?", back: "Because of high taxes (taxation without representation); British army stayed in their houses (boarding/quartering); didn't have self-government.", cat: "Colonial Period and Independence" },
-      { id: 62, front: "Who wrote the Declaration of Independence?", back: "Thomas Jefferson", cat: "Colonial Period and Independence" },
-      { id: 63, front: "When was the Declaration of Independence adopted?", back: "July 4, 1776", cat: "Colonial Period and Independence" },
-      { id: 64, front: "There were 13 original states. Name three.", back: "New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina, Georgia.", cat: "Colonial Period and Independence" },
-      { id: 65, front: "What happened at the Constitutional Convention?", back: "The Constitution was written; Founding Fathers wrote the Constitution.", cat: "Colonial Period and Independence" },
-      { id: 66, front: "When was the Constitution written?", back: "1787", cat: "Colonial Period and Independence" },
-      { id: 67, front: "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", back: "James Madison; Alexander Hamilton; John Jay; Publius.", cat: "Colonial Period and Independence" },
-      { id: 68, front: "What is one thing Benjamin Franklin is famous for?", back: "U.S. diplomat; oldest member of Constitutional Convention; first Postmaster General of the U.S.; writer of 'Poor Richard's Almanac'; started first free libraries.", cat: "Colonial Period and Independence" },
-      { id: 69, front: "Who is the 'Father of Our Country'?", back: "George Washington", cat: "Colonial Period and Independence" },
-      { id: 70, front: "Who was the first President?", back: "George Washington", cat: "Colonial Period and Independence" },
-      { id: 71, front: "What territory did the United States buy from France in 1803?", back: "The Louisiana Territory; Louisiana.", cat: "1800s" },
-      { id: 72, front: "Name one war fought by the United States in the 1800s.", back: "War of 1812; Mexican-American War; Civil War; Spanish-American War.", cat: "1800s" },
-      { id: 73, front: "Name the U.S. war between the North and the South.", back: "The Civil War; the War between the States.", cat: "1800s" },
-      { id: 74, front: "Name one problem that led to the Civil War.", back: "Slavery; economic reasons; states' rights.", cat: "1800s" },
-      { id: 75, front: "What was one important thing that Abraham Lincoln did?", back: "Freed the slaves (Emancipation Proclamation); saved (or preserved) the Union; led the U.S. during the Civil War.", cat: "1800s" },
-      { id: 76, front: "What did the Emancipation Proclamation do?", back: "Freed the slaves; freed slaves in the Confederacy/Confederate states.", cat: "1800s" },
-      { id: 77, front: "What did Susan B. Anthony do?", back: "Fought for women's rights; fought for civil rights.", cat: "1800s" },
-      { id: 78, front: "Name one war fought by the United States in the 1900s.", back: "World War I; World War II; Korean War; Vietnam War; (Persian) Gulf War.", cat: "Recent American History" },
-      { id: 79, front: "Who was President during World War I?", back: "Woodrow Wilson", cat: "Recent American History" },
-      { id: 80, front: "Who was President during the Great Depression and World War II?", back: "Franklin Roosevelt", cat: "Recent American History" },
-      { id: 81, front: "Who did the United States fight in World War II?", back: "Japan, Germany, and Italy.", cat: "Recent American History" },
-      { id: 82, front: "Before he was President, Eisenhower was a general. What war was he in?", back: "World War II", cat: "Recent American History" },
-      { id: 83, front: "During the Cold War, what was the main concern of the United States?", back: "Communism", cat: "Recent American History" },
-      { id: 84, front: "What movement tried to end racial discrimination?", back: "Civil rights (movement)", cat: "Recent American History" },
-      { id: 85, front: "What did Martin Luther King, Jr. do?", back: "Fought for civil rights; worked for equality for all Americans.", cat: "Recent American History" },
-      { id: 86, front: "What major event happened on September 11, 2001, in the United States?", back: "Terrorists attacked the United States.", cat: "Recent American History" },
-      { id: 87, front: "Name one American Indian tribe in the United States.", back: "Cherokee; Navajo; Sioux; Chippewa; Choctaw; Pueblo; Apache; Iroquois; Creek; Blackfeet; Seminole; Cheyenne; Shawnee; Mohegan; Huron; Lakota; Crow; Hopi; Inuit.", cat: "Recent American History" },
-      { id: 88, front: "Name one of the two longest rivers in the United States.", back: "Missouri (River); Mississippi (River).", cat: "Geography" },
-      { id: 89, front: "What ocean is on the West Coast of the United States?", back: "Pacific (Ocean)", cat: "Geography" },
-      { id: 90, front: "What ocean is on the East Coast of the United States?", back: "Atlantic (Ocean)", cat: "Geography" },
-      { id: 91, front: "Name one U.S. territory.", back: "Puerto Rico; U.S. Virgin Islands; American Samoa; Northern Mariana Islands; Guam.", cat: "Geography" },
-      { id: 92, front: "Name one state that borders Canada.", back: "Maine; New Hampshire; Vermont; New York; Pennsylvania; Ohio; Michigan; Minnesota; North Dakota; Montana; Idaho; Washington; Alaska.", cat: "Geography" },
-      { id: 93, front: "Name one state that borders Mexico.", back: "California; Arizona; New Mexico; Texas.", cat: "Geography" },
-      { id: 94, front: "What is the capital of the United States?", back: "Washington, D.C.", cat: "Geography" },
-      { id: 95, front: "Where is the Statue of Liberty?", back: "New York (Harbor); Liberty Island.", cat: "Geography" },
-      { id: 96, front: "Why does the flag have 13 stripes?", back: "Because there were 13 original colonies; because the stripes represent the original colonies.", cat: "Symbols" },
-      { id: 97, front: "Why does the flag have 50 stars?", back: "Because there is one star for each state; because each star represents a state; because there are 50 states.", cat: "Symbols" },
-      { id: 98, front: "What is the name of the national anthem?", back: "The Star-Spangled Banner", cat: "Symbols" },
-      { id: 99, front: "When do we celebrate Independence Day?", back: "July 4", cat: "Holidays" },
-      { id: 100, front: "Name two national U.S. holidays.", back: "New Year's Day; Martin Luther King, Jr. Day; Presidents' Day; Memorial Day; Juneteenth; Independence Day; Labor Day; Columbus Day; Veterans Day; Thanksgiving; Christmas.", cat: "Holidays" }
+      {"id": 1, "front": "What is the form of government of the United States?", "back": "Republic; Constitution-based federal republic; Representative democracy", "cat": "Principles of American Government"},
+      {"id": 2, "front": "What is the supreme law of the land?", "back": "(U.S.) Constitution", "cat": "Principles of American Government", "star": true},
+      {"id": 3, "front": "Name one thing the U.S. Constitution does.", "back": "Forms the government; Defines powers of government; Defines the parts of government; Protects the rights of the people", "cat": "Principles of American Government"},
+      {"id": 4, "front": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?", "back": "Self-government; Popular sovereignty; Consent of the governed; People should govern themselves; (Example of) social contract", "cat": "Principles of American Government"},
+      {"id": 5, "front": "How are changes made to the U.S. Constitution?", "back": "Amendments; The amendment process", "cat": "Principles of American Government"},
+      {"id": 6, "front": "What does the Bill of Rights protect?", "back": "(The basic) rights of Americans; (The basic) rights of people living in the United States", "cat": "Principles of American Government"},
+      {"id": 7, "front": "How many amendments does the U.S. Constitution have?", "back": "Twenty-seven (27)", "cat": "Principles of American Government", "star": true},
+      {"id": 8, "front": "Why is the Declaration of Independence important?", "back": "It says America is free from British control.; It says all people are created equal.; It identifies inherent rights.; It identifies individual freedoms.", "cat": "Principles of American Government"},
+      {"id": 9, "front": "What founding document said the American colonies were free from Britain?", "back": "Declaration of Independence", "cat": "Principles of American Government"},
+      {"id": 10, "front": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.", "back": "Equality; Liberty; Social contract; Natural rights; Limited government; Self-government", "cat": "Principles of American Government"},
+      {"id": 11, "front": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?", "back": "Declaration of Independence", "cat": "Principles of American Government"},
+      {"id": 12, "front": "What is the economic system of the United States?", "back": "Capitalism; Free market economy", "cat": "Principles of American Government", "star": true},
+      {"id": 13, "front": "What is the rule of law?", "back": "Everyone must follow the law.; Leaders must obey the law.; Government must obey the law.; No one is above the law.", "cat": "Principles of American Government"},
+      {"id": 14, "front": "Many documents influenced the U.S. Constitution. Name one.", "back": "Declaration of Independence; Articles of Confederation; Federalist Papers; Anti-Federalist Papers; Virginia Declaration of Rights; Fundamental Orders of Connecticut; Mayflower Compact; Iroquois Great Law of Peace", "cat": "Principles of American Government"},
+      {"id": 15, "front": "There are three branches of government. Why?", "back": "So one part does not become too powerful; Checks and balances; Separation of powers", "cat": "Principles of American Government"},
+      {"id": 16, "front": "Name the three branches of government.", "back": "Legislative, executive, and judicial; Congress, president, and the courts", "cat": "System of Government"},
+      {"id": 17, "front": "The President of the United States is in charge of which branch of government?", "back": "Executive branch", "cat": "System of Government"},
+      {"id": 18, "front": "What part of the federal government writes laws?", "back": "(U.S.) Congress; (U.S. or national) legislature; Legislative branch", "cat": "System of Government"},
+      {"id": 19, "front": "What are the two parts of the U.S. Congress?", "back": "Senate and House (of Representatives)", "cat": "System of Government"},
+      {"id": 20, "front": "Name one power of the U.S. Congress.", "back": "Writes laws; Declares war; Makes the federal budget", "cat": "System of Government", "star": true},
+      {"id": 21, "front": "How many U.S. senators are there?", "back": "One hundred (100)", "cat": "System of Government"},
+      {"id": 22, "front": "How long is a term for a U.S. senator?", "back": "Six (6) years", "cat": "System of Government"},
+      {"id": 23, "front": "Who is one of your state’s U.S. senators now? (Maryland)", "back": "Angela Alsobrooks; Chris Van Hollen", "cat": "System of Government"},
+      {"id": 24, "front": "How many voting members are in the House of Representatives?", "back": "Four hundred thirty-five (435)", "cat": "System of Government"},
+      {"id": 25, "front": "How long is a term for a member of the House of Representatives?", "back": "Two (2) years", "cat": "System of Government"},
+      {"id": 26, "front": "Why do U.S. representatives serve shorter terms than U.S. senators?", "back": "To more closely follow public opinion", "cat": "System of Government"},
+      {"id": 27, "front": "How many senators does each state have?", "back": "Two (2)", "cat": "System of Government"},
+      {"id": 28, "front": "Why does each state have two senators?", "back": "Equal representation (for small states); The Great Compromise (Connecticut Compromise)", "cat": "System of Government"},
+      {"id": 29, "front": "Name your U.S. representative. (ZIP 21093 / MD-02)", "back": "Johnny Olszewski (John Olszewski Jr.); Note: parts of ZIP 21093 may be in MD-07 (Kweisi Mfume). Confirm with your full address at house.gov.", "cat": "System of Government"},
+      {"id": 30, "front": "What is the name of the Speaker of the House of Representatives now?", "back": "Hakeem Jeffries (expected to be elected Speaker when the new Congress meets on January 3, 2027); Before that date, the answer is Mike Johnson.", "cat": "System of Government", "star": true},
+      {"id": 31, "front": "Who does a U.S. senator represent?", "back": "Citizens of their state; People of their state", "cat": "System of Government"},
+      {"id": 32, "front": "Who elects U.S. senators?", "back": "Citizens from their state", "cat": "System of Government"},
+      {"id": 33, "front": "Who does a member of the House of Representatives represent?", "back": "Citizens in their congressional district; Citizens in their district; People from their congressional district; People in their district", "cat": "System of Government"},
+      {"id": 34, "front": "Who elects members of the House of Representatives?", "back": "Citizens from their congressional district", "cat": "System of Government"},
+      {"id": 35, "front": "Some states have more representatives than other states. Why?", "back": "(Because of) the state’s population; (Because) they have more people; (Because) some states have more people", "cat": "System of Government"},
+      {"id": 36, "front": "The President of the United States is elected for how many years?", "back": "Four (4) years", "cat": "System of Government", "star": true},
+      {"id": 37, "front": "The President of the United States can serve only two terms. Why?", "back": "(Because of) the 22nd Amendment; To keep the president from becoming too powerful", "cat": "System of Government"},
+      {"id": 38, "front": "What is the name of the President of the United States now?", "back": "Donald J. Trump; Donald Trump; Trump", "cat": "System of Government", "star": true},
+      {"id": 39, "front": "What is the name of the Vice President of the United States now?", "back": "JD Vance; Vance", "cat": "System of Government", "star": true},
+      {"id": 40, "front": "If the president can no longer serve, who becomes president?", "back": "The Vice President (of the United States)", "cat": "System of Government"},
+      {"id": 41, "front": "Name one power of the president.", "back": "Signs bills into law; Vetoes bills; Enforces laws; Commander in Chief (of the military); Chief diplomat; Appoints federal judges", "cat": "System of Government"},
+      {"id": 42, "front": "Who is Commander in Chief of the U.S. military?", "back": "The President (of the United States)", "cat": "System of Government"},
+      {"id": 43, "front": "Who signs bills to become laws?", "back": "The President (of the United States)", "cat": "System of Government"},
+      {"id": 44, "front": "Who vetoes bills?", "back": "The President (of the United States)", "cat": "System of Government", "star": true},
+      {"id": 45, "front": "Who appoints federal judges?", "back": "The President (of the United States)", "cat": "System of Government"},
+      {"id": 46, "front": "The executive branch has many parts. Name one.", "back": "President (of the United States); Cabinet; Federal departments and agencies", "cat": "System of Government"},
+      {"id": 47, "front": "What does the President’s Cabinet do?", "back": "Advises the President (of the United States)", "cat": "System of Government"},
+      {"id": 48, "front": "What are two Cabinet-level positions?", "back": "Attorney General; Secretary of Agriculture; Secretary of Commerce; Secretary of Education; Secretary of Energy; Secretary of Health and Human Services; Secretary of Homeland Security; Secretary of Housing and Urban Development; Secretary of the Interior; Secretary of Labor; Secretary of State; Secretary of Transportation; Secretary of the Treasury; Secretary of Veterans Affairs; Secretary of War (Defense); Vice-President; Administrator of the Environmental Protection Agency; Administrator of the Small Business Administration; Director of the Central Intelligence Agency; Director of the Office of Management and Budget; Director of National Intelligence; United States Trade Representative", "cat": "System of Government"},
+      {"id": 49, "front": "Why is the Electoral College important?", "back": "It decides who is elected president.; It provides a compromise between the popular election of the president and congressional selection.", "cat": "System of Government"},
+      {"id": 50, "front": "What is one part of the judicial branch?", "back": "Supreme Court; Federal Courts", "cat": "System of Government"},
+      {"id": 51, "front": "What does the judicial branch do?", "back": "Reviews laws; Explains laws; Resolves disputes (disagreements) about the law; Decides if a law goes against the (U.S.) Constitution", "cat": "System of Government"},
+      {"id": 52, "front": "What is the highest court in the United States?", "back": "Supreme Court", "cat": "System of Government", "star": true},
+      {"id": 53, "front": "How many seats are on the Supreme Court?", "back": "Nine (9)", "cat": "System of Government"},
+      {"id": 54, "front": "How many Supreme Court justices are usually needed to decide a case?", "back": "Five (5)", "cat": "System of Government"},
+      {"id": 55, "front": "How long do Supreme Court justices serve?", "back": "(For) life; Lifetime appointment; (Until) retirement", "cat": "System of Government"},
+      {"id": 56, "front": "Supreme Court justices serve for life. Why?", "back": "To be independent (of politics); To limit outside (political) influence", "cat": "System of Government"},
+      {"id": 57, "front": "Who is the Chief Justice of the United States now?", "back": "John Roberts (John G. Roberts, Jr.)", "cat": "System of Government"},
+      {"id": 58, "front": "Name one power that is only for the federal government.", "back": "Print paper money; Mint coins; Declare war; Create an army; Make treaties; Set foreign policy", "cat": "System of Government"},
+      {"id": 59, "front": "Name one power that is only for the states.", "back": "Provide schooling and education; Provide protection (police); Provide safety (fire departments); Give a driver’s license; Approve zoning and land use", "cat": "System of Government"},
+      {"id": 60, "front": "What is the purpose of the 10th Amendment?", "back": "(It states that the) powers not given to the federal government belong to the states or to the people.", "cat": "System of Government"},
+      {"id": 61, "front": "Who is the governor of your state now? (Maryland)", "back": "Wes Moore", "cat": "System of Government", "star": true},
+      {"id": 62, "front": "What is the capital of your state? (Maryland)", "back": "Annapolis", "cat": "System of Government"},
+      {"id": 63, "front": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.", "back": "Citizens eighteen (18) and older can vote.; You don’t have to pay a poll tax to vote.; Any citizen can vote. (Women and men can vote.); A male citizen of any race can vote.", "cat": "Rights and Responsibilities"},
+      {"id": 64, "front": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?", "back": "Citizens; Citizens of the United States; U.S. citizens", "cat": "Rights and Responsibilities"},
+      {"id": 65, "front": "What are three rights of everyone living in the United States?", "back": "Freedom of expression; Freedom of speech; Freedom of assembly; Freedom to petition the government; Freedom of religion; The right to bear arms", "cat": "Rights and Responsibilities"},
+      {"id": 66, "front": "What do we show loyalty to when we say the Pledge of Allegiance?", "back": "The United States; The flag", "cat": "Rights and Responsibilities", "star": true},
+      {"id": 67, "front": "Name two promises that new citizens make in the Oath of Allegiance.", "back": "Give up loyalty to other countries; Defend the (U.S.) Constitution; Obey the laws of the United States; Serve in the military (if needed); Serve (help, do important work for) the nation (if needed); Be loyal to the United States", "cat": "Rights and Responsibilities"},
+      {"id": 68, "front": "How can people become United States citizens?", "back": "Be born in the United States, under the conditions set by the 14th Amendment; Naturalize; Derive citizenship (under conditions set by Congress)", "cat": "Rights and Responsibilities"},
+      {"id": 69, "front": "What are two examples of civic participation in the United States?", "back": "Vote; Run for office; Join a political party; Help with a campaign; Join a civic group; Join a community group; Give an elected official your opinion (on an issue); Contact elected officials; Support or oppose an issue or policy; Write to a newspaper", "cat": "Rights and Responsibilities"},
+      {"id": 70, "front": "What is one way Americans can serve their country?", "back": "Vote; Pay taxes; Obey the law; Serve in the military; Run for office; Work for local, state, or federal government", "cat": "Rights and Responsibilities"},
+      {"id": 71, "front": "Why is it important to pay federal taxes?", "back": "Required by law; All people pay to fund the federal government; Required by the (U.S.) Constitution (16th Amendment); Civic duty", "cat": "Rights and Responsibilities"},
+      {"id": 72, "front": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.", "back": "Required by law; Civic duty; Makes the draft fair, if needed", "cat": "Rights and Responsibilities"},
+      {"id": 73, "front": "The colonists came to America for many reasons. Name one.", "back": "Freedom; Political liberty; Religious freedom; Economic opportunity; Escape persecution", "cat": "Colonial Period and Independence"},
+      {"id": 74, "front": "Who lived in America before the Europeans arrived?", "back": "American Indians; Native Americans", "cat": "Colonial Period and Independence", "star": true},
+      {"id": 75, "front": "What group of people was taken and sold as slaves?", "back": "Africans; People from Africa", "cat": "Colonial Period and Independence"},
+      {"id": 76, "front": "What war did the Americans fight to win independence from Britain?", "back": "American Revolution; The (American) Revolutionary War; War for (American) Independence", "cat": "Colonial Period and Independence"},
+      {"id": 77, "front": "Name one reason why the Americans declared independence from Britain.", "back": "High taxes; Taxation without representation; British soldiers stayed in Americans’ houses (boarding, quartering); They did not have self-government; Boston Massacre; Boston Tea Party (Tea Act); Stamp Act; Sugar Act; Townshend Acts; Intolerable (Coercive) Acts", "cat": "Colonial Period and Independence"},
+      {"id": 78, "front": "Who wrote the Declaration of Independence?", "back": "(Thomas) Jefferson", "cat": "Colonial Period and Independence", "star": true},
+      {"id": 79, "front": "When was the Declaration of Independence adopted?", "back": "July 4, 1776", "cat": "Colonial Period and Independence"},
+      {"id": 80, "front": "The American Revolution had many important events. Name one.", "back": "(Battle of) Bunker Hill; Declaration of Independence; Washington Crossing the Delaware (Battle of Trenton); (Battle of) Saratoga; Valley Forge (Encampment); (Battle of) Yorktown (British surrender at Yorktown)", "cat": "Colonial Period and Independence"},
+      {"id": 81, "front": "There were 13 original states. Name five.", "back": "New Hampshire; Massachusetts; Rhode Island; Connecticut; New York; New Jersey; Pennsylvania; Delaware; Maryland; Virginia; North Carolina; South Carolina; Georgia", "cat": "Colonial Period and Independence"},
+      {"id": 82, "front": "What founding document was written in 1787?", "back": "(U.S.) Constitution", "cat": "Colonial Period and Independence"},
+      {"id": 83, "front": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", "back": "(James) Madison; (Alexander) Hamilton; (John) Jay; Publius", "cat": "Colonial Period and Independence"},
+      {"id": 84, "front": "Why were the Federalist Papers important?", "back": "They helped people understand the (U.S.) Constitution.; They supported passing the (U.S.) Constitution.", "cat": "Colonial Period and Independence"},
+      {"id": 85, "front": "Benjamin Franklin is famous for many things. Name one.", "back": "Founded the first free public libraries; First Postmaster General of the United States; Helped write the Declaration of Independence; Inventor; U.S. diplomat", "cat": "Colonial Period and Independence"},
+      {"id": 86, "front": "George Washington is famous for many things. Name one.", "back": "“Father of Our Country”; First president of the United States; General of the Continental Army; President of the Constitutional Convention", "cat": "Colonial Period and Independence", "star": true},
+      {"id": 87, "front": "Thomas Jefferson is famous for many things. Name one.", "back": "Writer of the Declaration of Independence; Third president of the United States; Doubled the size of the United States (Louisiana Purchase); First Secretary of State; Founded the University of Virginia; Writer of the Virginia Statute on Religious Freedom", "cat": "Colonial Period and Independence"},
+      {"id": 88, "front": "James Madison is famous for many things. Name one.", "back": "“Father of the Constitution”; Fourth president of the United States; President during the War of 1812; One of the writers of the Federalist Papers", "cat": "Colonial Period and Independence"},
+      {"id": 89, "front": "Alexander Hamilton is famous for many things. Name one.", "back": "First Secretary of the Treasury; One of the writers of the Federalist Papers; Helped establish the First Bank of the United States; Aide to General George Washington; Member of the Continental Congress", "cat": "Colonial Period and Independence"},
+      {"id": 90, "front": "What territory did the United States buy from France in 1803?", "back": "Louisiana Territory; Louisiana", "cat": "1800s"},
+      {"id": 91, "front": "Name one war fought by the United States in the 1800s.", "back": "War of 1812; Mexican-American War; Civil War; Spanish-American War", "cat": "1800s"},
+      {"id": 92, "front": "Name the U.S. war between the North and the South.", "back": "The Civil War", "cat": "1800s"},
+      {"id": 93, "front": "The Civil War had many important events. Name one.", "back": "(Battle of) Fort Sumter; Emancipation Proclamation; (Battle of) Vicksburg; (Battle of) Gettysburg; Sherman’s March; (Surrender at) Appomattox; (Battle of) Antietam/Sharpsburg; Lincoln was assassinated.", "cat": "1800s"},
+      {"id": 94, "front": "Abraham Lincoln is famous for many things. Name one.", "back": "Freed the slaves (Emancipation Proclamation); Saved (or preserved) the Union; Led the United States during the Civil War; 16th president of the United States; Delivered the Gettysburg Address", "cat": "1800s", "star": true},
+      {"id": 95, "front": "What did the Emancipation Proclamation do?", "back": "Freed the slaves; Freed slaves in the Confederacy; Freed slaves in the Confederate states; Freed slaves in most Southern states", "cat": "1800s"},
+      {"id": 96, "front": "What U.S. war ended slavery?", "back": "The Civil War", "cat": "1800s"},
+      {"id": 97, "front": "What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?", "back": "14th Amendment", "cat": "1800s"},
+      {"id": 98, "front": "When did all men get the right to vote?", "back": "After the Civil War; During Reconstruction; (With the) 15th Amendment; 1870", "cat": "1800s"},
+      {"id": 99, "front": "Name one leader of the women’s rights movement in the 1800s.", "back": "Susan B. Anthony; Elizabeth Cady Stanton; Sojourner Truth; Harriet Tubman; Lucretia Mott; Lucy Stone", "cat": "1800s"},
+      {"id": 100, "front": "Name one war fought by the United States in the 1900s.", "back": "World War I; World War II; Korean War; Vietnam War; (Persian) Gulf War", "cat": "Recent American History"},
+      {"id": 101, "front": "Why did the United States enter World War I?", "back": "Because Germany attacked U.S. (civilian) ships; To support the Allied Powers (England, France, Italy, and Russia); To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)", "cat": "Recent American History"},
+      {"id": 102, "front": "When did all women get the right to vote?", "back": "1920; After World War I; (With the) 19th Amendment", "cat": "Recent American History"},
+      {"id": 103, "front": "What was the Great Depression?", "back": "Longest economic recession in modern history", "cat": "Recent American History"},
+      {"id": 104, "front": "When did the Great Depression start?", "back": "The Great Crash (1929); Stock market crash of 1929", "cat": "Recent American History"},
+      {"id": 105, "front": "Who was president during the Great Depression and World War II?", "back": "(Franklin) Roosevelt", "cat": "Recent American History"},
+      {"id": 106, "front": "Why did the United States enter World War II?", "back": "(Bombing of) Pearl Harbor; Japanese attacked Pearl Harbor; To support the Allied Powers (England, France, and Russia); To oppose the Axis Powers (Germany, Italy, and Japan)", "cat": "Recent American History"},
+      {"id": 107, "front": "Dwight Eisenhower is famous for many things. Name one.", "back": "General during World War II; President at the end of (during) the Korean War; 34th president of the United States; Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)", "cat": "Recent American History"},
+      {"id": 108, "front": "Who was the United States’ main rival during the Cold War?", "back": "Soviet Union; USSR; Russia", "cat": "Recent American History"},
+      {"id": 109, "front": "During the Cold War, what was one main concern of the United States?", "back": "Communism; Nuclear war", "cat": "Recent American History"},
+      {"id": 110, "front": "Why did the United States enter the Korean War?", "back": "To stop the spread of communism", "cat": "Recent American History"},
+      {"id": 111, "front": "Why did the United States enter the Vietnam War?", "back": "To stop the spread of communism", "cat": "Recent American History"},
+      {"id": 112, "front": "What did the civil rights movement do?", "back": "Fought to end racial discrimination", "cat": "Recent American History"},
+      {"id": 113, "front": "Martin Luther King, Jr. is famous for many things. Name one.", "back": "Fought for civil rights; Worked for equality for all Americans; Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”", "cat": "Recent American History", "star": true},
+      {"id": 114, "front": "Why did the United States enter the Persian Gulf War?", "back": "To force the Iraqi military from Kuwait", "cat": "Recent American History"},
+      {"id": 115, "front": "What major event happened on September 11, 2001 in the United States?", "back": "Terrorists attacked the United States; Terrorists took over two planes and crashed them into the World Trade Center in New York City; Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia; Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania", "cat": "Recent American History", "star": true},
+      {"id": 116, "front": "Name one U.S. military conflict after the September 11, 2001 attacks.", "back": "(Global) War on Terror; War in Afghanistan; War in Iraq", "cat": "Recent American History"},
+      {"id": 117, "front": "Name one American Indian tribe in the United States.", "back": "Apache; Blackfeet; Cayuga; Cherokee; Cheyenne; Chippewa; Choctaw; Creek; Crow; Hopi; Huron; Inupiat; Lakota; Mohawk; Mohegan; Navajo; Oneida; Onondaga; Pueblo; Seminole; Seneca; Shawnee; Sioux; Teton; Tuscarora", "cat": "Recent American History"},
+      {"id": 118, "front": "Name one example of an American innovation.", "back": "Light bulb; Automobile (cars, internal combustion engine); Skyscrapers; Airplane; Assembly line; Landing on the moon; Integrated circuit (IC)", "cat": "Recent American History"},
+      {"id": 119, "front": "What is the capital of the United States?", "back": "Washington, D.C.", "cat": "Symbols"},
+      {"id": 120, "front": "Where is the Statue of Liberty?", "back": "New York (Harbor); Liberty Island; (Also acceptable: New Jersey, near New York City, and on the Hudson River)", "cat": "Symbols"},
+      {"id": 121, "front": "Why does the flag have 13 stripes?", "back": "(Because there were) 13 original colonies; (Because the stripes) represent the original colonies", "cat": "Symbols", "star": true},
+      {"id": 122, "front": "Why does the flag have 50 stars?", "back": "(Because there is) one star for each state; (Because) each star represents a state; (Because there are) 50 states", "cat": "Symbols"},
+      {"id": 123, "front": "What is the name of the national anthem?", "back": "The Star-Spangled Banner", "cat": "Symbols"},
+      {"id": 124, "front": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?", "back": "Out of many, one; We all become one", "cat": "Symbols"},
+      {"id": 125, "front": "What is Independence Day?", "back": "A holiday to celebrate U.S. independence (from Britain); The country’s birthday", "cat": "Holidays"},
+      {"id": 126, "front": "Name three national U.S. holidays.", "back": "New Year’s Day; Martin Luther King, Jr. Day; Presidents Day (Washington’s Birthday); Memorial Day; Juneteenth; Independence Day; Labor Day; Columbus Day; Veterans Day; Thanksgiving Day; Christmas Day", "cat": "Holidays", "star": true},
+      {"id": 127, "front": "What is Memorial Day?", "back": "A holiday to honor soldiers who died in military service", "cat": "Holidays"},
+      {"id": 128, "front": "What is Veterans Day?", "back": "A holiday to honor people in the (U.S.) military; A holiday to honor people who have served in the U.S. military", "cat": "Holidays"}
     ];
 
     let deck = [];
@@ -202,7 +231,17 @@
       const savedDeck = localStorage.getItem(DECK_KEY);
       const savedDay = localStorage.getItem(DAY_KEY);
       if (savedDeck) {
-        deck = JSON.parse(savedDeck);
+        // Keep review progress, but always use the latest question and answer text,
+        // so content updates (new officeholders, ZIP) reach decks already saved in the browser.
+        const saved = JSON.parse(savedDeck);
+        const byId = new Map(saved.map(c => [c.id, c]));
+        deck = INITIAL_DECK.map(c => {
+          const prev = byId.get(c.id);
+          return prev
+            ? { ...prev, front: c.front, back: c.back, cat: c.cat, star: !!c.star }
+            : { ...c, interval: 1, repetitions: 0, easeFactor: 2.5, dueDate: 1 };
+        });
+        saveDeck();
       } else {
         deck = INITIAL_DECK.map(c => ({
           ...c,
@@ -235,7 +274,7 @@
 
       if (dueCards.length > 0) {
         activeCard = dueCards[0];
-        document.getElementById("cardCategory").textContent = activeCard.cat;
+        document.getElementById("cardCategory").textContent = `Q${activeCard.id} · ${activeCard.cat}${activeCard.star ? " · ★ 65/20" : ""}`;
         document.getElementById("cardQuestion").textContent = activeCard.front;
         document.getElementById("cardAnswer").textContent = activeCard.back;
         document.getElementById("answerBox").style.display = "none";
